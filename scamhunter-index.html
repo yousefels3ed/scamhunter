@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ScamHunter — المصيدة الذكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span> مشروع هاكاثون SCAMSHIELD AI — درع مكافحة الجريمة الإلكترونية · شرطة أبوظبي × 42 أبوظبي</span>
+        <h1><span class="en">ScamHunter</span><br />المصيدة الذكية التي تصطاد النصّاب</h1>
+        <p class="lead">بدل ما نستنى الضحية تقع، <b>الذكاء الاصطناعي نفسه بيلعب دور الضحية</b>: يكلّم النصّاب، يضيّع وقته، ويستدرجه بهدوء لحد ما يسلّم بنفسه <b>رقم حسابه البنكي، ورابط التصيّد، ورقم تليفونه، ومحفظة الكريبتو</b> — وبعدها يولّد تقرير أدلة رسمي جاهز للتسليم لشرطة أبوظبي.</p>
+        <div class="controls" style="margin-top:0">
+          <a class="btn btn-primary" href="#live" style="text-decoration:none">▶ شغّل المصيدة الآن</a>
+          <a class="btn btn-ghost" href="#report" style="text-decoration:none">شوف شكل تقرير الأدلة</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="assets/hero.webp" alt="رسم توضيحي لمصيدة رقمية تصطاد محتالاً على الهاتف وتستخرج منه بطاقة بنكية ورابطاً ومحفظة رقمية" />
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num" id="statTime">0:00</div><div class="lbl">وقت النصّاب المُهدَر في هذه الجلسة</div></div>
+      <div class="stat"><div class="num" id="statEvidence">0 / 4</div><div class="lbl">أدلة رقمية تم استخراجها</div></div>
+      <div class="stat"><div class="num" id="statMsgs">0</div><div class="lbl">رسالة تبادلها الصيّاد مع النصّاب</div></div>
+      <div class="stat"><div class="num">24–30 نوفمبر 2026</div><div class="lbl">موعد الهاكاثون · الجائزة 50,000 درهم</div></div>
+    </div>
+  </header>
+
+  <!-- ================= CONTROL ================= -->
+  <section id="live">
+    <div class="sec-head"><h2>غرفة العمليات — محاكاة حية</h2><span class="tag">LIVE DEMO</span></div>
+    <p class="sec-sub">اختار سيناريو النصب، واضغط «ابدأ الصيد». هتشوف المحادثة بتجري قدامك لحظة بلحظة: على اليمين كلام النصّاب والصيّاد، وعلى الشمال لوحة الأدلة وهي بتتملي، وسجلّ تكتيكات الذكاء الاصطناعي. كل البيانات المعروضة تجريبية ومُعدّة خصيصاً للعرض.</p>
+
+    <div class="panel">
+      <div class="scenarios" role="group" aria-label="اختيار سيناريو النصب">
+        <button class="scn" data-scn="bank" aria-pressed="true">
+          <span class="t">🏦 انتحال موظف بنك</span>
+          <span class="d">«حسابك هيتجمّد» — النصّاب ينتحل بنكاً محلياً ويطلب رمز OTP ورسوم «تحديث بيانات».</span>
+          <span class="risk">الأكثر انتشاراً في الإمارات</span>
+        </button>
+        <button class="scn" data-scn="crypto" aria-pressed="false">
+          <span class="t">🪙 استثمار كريبتو وهمي</span>
+          <span class="d">«ضاعف فلوسك في أسبوع» — منصة تداول مزيفة تعد بأرباح خيالية وتطلب إيداع USDT.</span>
+          <span class="risk">خسائر كبيرة · صعب التتبّع</span>
+        </button>
+        <button class="scn" data-scn="delivery" aria-pressed="false">
+          <span class="t">📦 طرد عالق في الجمارك</span>
+          <span class="d">رسالة «ادفع 12 درهماً لإعادة الشحن» برابط تصيّد يسرق بيانات البطاقة.</span>
+          <span class="risk">يستهدف كل من يطلب أونلاين</span>
+        </button>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="btnPlay">▶ ابدأ الصيد</button>
+        <button class="btn btn-ghost" id="btnPause" disabled>⏸ إيقاف مؤقت</button>
+        <button class="btn btn-ghost" id="btnReset">↺ إعادة من الأول</button>
+        <label class="speed">سرعة المحادثة
+          <select id="selSpeed">
+            <option value="1.6">بطيئة — للشرح</option>
+            <option value="1" selected>طبيعية</option>
+            <option value="0.45">سريعة — للعرض المختصر</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIVE GRID ================= -->
+  <section>
+    <div class="live-grid">
+      <!-- Phone -->
+      <div class="phone" aria-label="محاكاة محادثة واتساب مع النصاب">
+        <div class="phone-head">
+          <div class="avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#dff5ef"/><path d="M4 20c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5" fill="#dff5ef"/></svg>
+          </div>
+          <div class="who">
+            <div class="nm" id="scammerName">رقم مجهول</div>
+            <div class="st" id="scammerStatus">غير متصل</div>
+          </div>
+          <span class="live-tag" id="liveTag">● مباشر</span>
+        </div>
+        <div class="chat" id="chat">
+          <div class="chat-empty" id="chatEmpty">المحادثة لم تبدأ بعد.<br />اضغط «ابدأ الصيد» وشاهد الصيّاد وهو يستدرج النصّاب خطوة بخطوة.</div>
+          <div class="typing" id="typing"><span></span><span></span><span></span></div>
+        </div>
+        <div class="phone-foot">
+          <span>وقت مُهدَر من عمر النصّاب:</span>
+          <span class="timer" id="timer">00:00</span>
+        </div>
+      </div>
+
+      <!-- Side -->
+      <div class="side-col">
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <h3>لوحة استخراج الأدلة</h3>
+            <span class="frac" id="evFrac">0 من 4 أدلة</span>
+          </div>
+          <div class="bar"><i id="evBar"></i></div>
+          <div class="persona">
+            <div class="p-av" id="personaInit">أ</div>
+            <div><b id="personaName">شخصية الصيّاد: أبو محمد</b><span id="personaDesc">متقاعد، 67 سنة — بطيء في الكتابة، كثير الأسئلة، يبدو هدفاً سهلاً… وهو فخّ.</span></div>
+          </div>
+        </div>
+
+        <div class="evidence" id="evidenceGrid">
+          <div class="ev" id="ev-phone">
+            <span class="stamp">قيد الصيد</span>
+            <div class="ev-head"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#17d6c2" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>رقم هاتف النصّاب</div>
+            <div class="val wait">لم يُستخرج بعد — الصيّاد يعمل عليه…</div>
+            <div class="how"></div>
+          </div>
+          <div class="ev" id="ev-iban">
+            <span class="stamp">قيد الصيد</span>
+            <div class="ev-head"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#17d6c2" stroke-width="2"><path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M3 11l9-7 9 7z"/></svg></span>الحساب البنكي (IBAN)</div>
+            <div class="val wait">لم يُستخرج بعد — الصيّاد يعمل عليه…</div>
+            <div class="how"></div>
+          </div>
+          <div class="ev" id="ev-link">
+            <span class="stamp">قيد الصيد</span>
+            <div class="ev-head"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#17d6c2" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>رابط التصيّد</div>
+            <div class="val wait">لم يُستخرج بعد — الصيّاد يعمل عليه…</div>
+            <div class="how"></div>
+          </div>
+          <div class="ev" id="ev-wallet">
+            <span class="stamp">قيد الصيد</span>
+            <div class="ev-head"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#17d6c2" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span>محفظة الكريبتو</div>
+            <div class="val wait">لم تُستخرج بعد — الصيّاد يعمل عليه…</div>
+            <div class="how"></div>
+          </div>
+        </div>
+
+        <div class="done-banner" id="doneBanner">🎯 اكتملت المصيدة — النصّاب سلّم كل الأدلة بنفسه
+          <span>تم إهدار وقته بالكامل بدل أن يطارد ضحية حقيقية، والأدلة جاهزة الآن في تقرير رسمي بالأسفل.</span>
+        </div>
+
+        <div class="log-card">
+          <h3>🧠 سجلّ تكتيكات الذكاء الاصطناعي</h3>
+          <ul class="log" id="tacticLog">
+            <li class="empty">سيظهر هنا شرح حيّ لكل حركة يقوم بها الصيّاد ولماذا يقوم بها.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how">
+    <div class="sec-head"><h2>إزاي المصيدة بتشتغل؟</h2></div>
+    <p class="sec-sub">ثلاث مراحل متصلة: من أول رسالة نصب لحد ملف أدلة يُسلَّم للجهات المختصة.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>الاستدراج والتضييع</h3><p>أرقام وحسابات «طُعم» مخصصة تستقبل رسائل النصب. الـ AI يرد بشخصية ضحية مقنعة: بطيء، مرتبك، يسأل أسئلة كثيرة — فيُبقي النصّاب مشغولاً دقائق طويلة بعيداً عن ضحايا حقيقيين.</p></div>
+      <div class="step"><div class="n">02</div><h3>الاستخراج الذكي</h3><p>بأسئلة بريئة الشكل («ابعتلي رقم الحساب تاني، النت قطع») يدفع الصيّادُ النصّابَ لإرسال وسيلة الدفع بنفسه: الآيبان، الرابط، رقم الهاتف الاحتياطي، ومحفظة الكريبتو — وتُوثَّق كلها بوقتها وسياقها.</p></div>
+      <div class="step"><div class="n">03</div><h3>تقرير وتحذير مجتمعي</h3><p>تُولَّد وثيقة أدلة عربية رسمية ببصمة رقمية للمحادثة، تُرسَل لشرطة أبوظبي لحجب الرقم والحساب والرابط، وتُنشر المؤشرات فوراً كتحذير لحماية باقي أفراد المجتمع.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= REPORT ================= -->
+  <section id="report">
+    <div class="sec-head"><h2>تقرير الأدلة الرسمي</h2><span class="tag">لشرطة أبوظبي</span></div>
+    <p class="sec-sub">في نهاية كل عملية صيد، يُبنى هذا التقرير تلقائياً من بيانات المحادثة الفعلية التي جرت بالأعلى. شغّل المحاكاة أولاً حتى يمتلئ بالأدلة، أو ولّده في أي وقت لمعاينة هيكله.</p>
+    <div class="report-actions">
+      <button class="btn btn-primary" id="btnReport">📄 توليد التقرير من المحادثة</button>
+      <button class="btn btn-ghost" id="btnCopy" disabled>نسخ نص التقرير</button>
+      <button class="btn btn-ghost" id="btnDownload" disabled>⬇ تحميل التقرير (.txt)</button>
+    </div>
+    <div class="report-doc" id="reportDoc">
+      <div class="report-empty">لا يوجد تقرير بعد.<br />شغّل المصيدة من غرفة العمليات، ثم اضغط «توليد التقرير».</div>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>ScamHunter</b> — نموذج أولي لهاكاثون SCAMSHIELD AI (42 أبوظبي × شرطة أبوظبي)، 24–30 نوفمبر 2026.</span>
+    <span>جميع الأرقام والحسابات والروابط والمحافظ المعروضة بيانات تجريبية مُختلقة لأغراض العرض والتدريب فقط، ولا تخص أشخاصاً حقيقيين.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
